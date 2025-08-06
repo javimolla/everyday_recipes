@@ -1,0 +1,5 @@
+{
+  "installCommand": "yarn install --registry https://registry.npmjs.org",
+  "buildCommand": "yarn build",
+  "framework": "vite"
+}
