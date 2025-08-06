@@ -34,36 +34,37 @@ export function MeasurementModal({ isOpen, onClose }: MeasurementModalProps) {
           <div className="flex space-x-1 bg-gray-100 p-1 rounded-lg">
             <button
               onClick={() => setActiveTab('common')}
-              className={`flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-md font-medium text-sm transition-colors ${
+              className={`flex-1 flex items-center justify-center gap-1 px-1 py-2 rounded-md font-medium text-xs sm:text-sm transition-colors ${
                 activeTab === 'common'
                   ? 'bg-white text-blue-600 shadow-sm'
                   : 'text-gray-600 hover:text-gray-900'
               }`}
             >
-              <Calculator className="h-4 w-4" />
-              Equivalencias Comunes
+              <Calculator className="h-4 w-4 flex-shrink-0" />
+              <span className="hidden sm:inline">Equivalencias</span>
+              <span className="sm:hidden">Equiv.</span>
             </button>
             <button
               onClick={() => setActiveTab('ingredients')}
-              className={`flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-md font-medium text-sm transition-colors ${
+              className={`flex-1 flex items-center justify-center gap-1 px-1 py-2 rounded-md font-medium text-xs sm:text-sm transition-colors ${
                 activeTab === 'ingredients'
                   ? 'bg-white text-blue-600 shadow-sm'
                   : 'text-gray-600 hover:text-gray-900'
               }`}
             >
-              <Scale className="h-4 w-4" />
-              Por Ingrediente
+              <Scale className="h-4 w-4 flex-shrink-0" />
+              <span>Ingredientes</span>
             </button>
             <button
               onClick={() => setActiveTab('visual')}
-              className={`flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-md font-medium text-sm transition-colors ${
+              className={`flex-1 flex items-center justify-center gap-1 px-1 py-2 rounded-md font-medium text-xs sm:text-sm transition-colors ${
                 activeTab === 'visual'
                   ? 'bg-white text-blue-600 shadow-sm'
                   : 'text-gray-600 hover:text-gray-900'
               }`}
             >
-              <Eye className="h-4 w-4" />
-              Referencias Visuales
+              <Eye className="h-4 w-4 flex-shrink-0" />
+              <span>Visual</span>
             </button>
           </div>
         </div>

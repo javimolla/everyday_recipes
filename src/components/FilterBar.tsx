@@ -23,63 +23,63 @@ export function FilterBar({
   onGlutenFreeToggle
 }: FilterBarProps) {
   return (
-    <div className="bg-white rounded-xl shadow-md p-6 mb-8">
-      <div className="flex flex-col lg:flex-row gap-4 items-center">
+    <div className="bg-white rounded-lg shadow-sm border p-4 mb-6">
+      <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
         {/* Search */}
         <div className="relative flex-1 min-w-0">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-5 w-5" />
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
           <input
             type="text"
-            placeholder="Buscar recetas, países o ingredientes..."
+            placeholder="Buscar recetas..."
             value={searchTerm}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
+            className="w-full pl-9 pr-3 py-2 border border-gray-200 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
           />
         </div>
 
-        {/* Region Filter */}
-        <div className="relative">
-          <Globe className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
-          <select
-            value={selectedRegion}
-            onChange={(e) => onRegionChange(e.target.value)}
-            className="pl-10 pr-8 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent appearance-none bg-white min-w-[140px]"
-          >
-            <option value="">Todas las regiones</option>
-            <option value="Europa">Europa</option>
-            <option value="América">América</option>
-            <option value="Oriental">Oriental</option>
-          </select>
-        </div>
+        <div className="flex gap-2 flex-wrap sm:flex-nowrap">
+          {/* Region Filter */}
+          <div className="relative flex-1 sm:flex-none">
+            <select
+              value={selectedRegion}
+              onChange={(e) => onRegionChange(e.target.value)}
+              className="w-full sm:w-auto pl-3 pr-8 py-2 border border-gray-200 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent appearance-none bg-white text-sm min-w-[110px]"
+            >
+              <option value="">Regiones</option>
+              <option value="Europa">Europa</option>
+              <option value="América">América</option>
+              <option value="Oriental">Oriental</option>
+            </select>
+          </div>
 
-        {/* Time Filter */}
-        <div className="relative">
-          <Clock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
-          <select
-            value={selectedTime}
-            onChange={(e) => onTimeChange(e.target.value)}
-            className="pl-10 pr-8 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent appearance-none bg-white min-w-[120px]"
-          >
-            <option value="">Cualquier tiempo</option>
-            <option value="15">≤ 15 min</option>
-            <option value="30">≤ 30 min</option>
-            <option value="45">≤ 45 min</option>
-            <option value="60">≤ 60 min</option>
-          </select>
-        </div>
+          {/* Time Filter */}
+          <div className="relative flex-1 sm:flex-none">
+            <select
+              value={selectedTime}
+              onChange={(e) => onTimeChange(e.target.value)}
+              className="w-full sm:w-auto pl-3 pr-8 py-2 border border-gray-200 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent appearance-none bg-white text-sm min-w-[100px]"
+            >
+              <option value="">Tiempo</option>
+              <option value="15">≤ 15min</option>
+              <option value="30">≤ 30min</option>
+              <option value="45">≤ 45min</option>
+              <option value="60">≤ 60min</option>
+            </select>
+          </div>
 
-        {/* Gluten Free Toggle */}
-        <button
-          onClick={onGlutenFreeToggle}
-          className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all ${
-            glutenFreeOnly
-              ? 'bg-green-100 text-green-800 border-2 border-green-200'
-              : 'bg-gray-100 text-gray-600 border-2 border-transparent hover:bg-gray-200'
-          }`}
-        >
-          <Filter className="h-4 w-4" />
-          Solo sin gluten
-        </button>
+          {/* Gluten Free Toggle */}
+          <button
+            onClick={onGlutenFreeToggle}
+            className={`flex items-center justify-center gap-1.5 px-3 py-2 rounded-md font-medium transition-all text-sm whitespace-nowrap ${
+              glutenFreeOnly
+                ? 'bg-green-100 text-green-800 border border-green-200'
+                : 'bg-gray-100 text-gray-600 border border-gray-200 hover:bg-gray-200'
+            }`}
+          >
+            <Filter className="h-4 w-4" />
+            <span className="hidden sm:inline">Sin gluten</span>
+          </button>
+        </div>
       </div>
     </div>
   );
