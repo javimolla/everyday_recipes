@@ -1,0 +1,1327 @@
+{
+  "recipes": [
+    {
+      "id": 1,
+      "name": "Risotto de Champiñones",
+      "region": "Europa",
+      "country": "Italia",
+      "time": 30,
+      "servings": 4,
+      "glutenFree": true,
+      "image": "🍄",
+      "difficulty": "Medio",
+      "nutrition": {
+        "calories": 380,
+        "protein": 12,
+        "carbs": 45,
+        "fat": 15
+      },
+      "ingredients": [
+        {
+          "item": "Salsa de soja sin gluten",
+          "amount": "45ml",
+          "household": "3 cucharadas"
+        },
+        {
+          "item": "Aceite de sésamo",
+          "amount": "15ml",
+          "household": "1 cucharada"
+        },
+        {
+          "item": "Jengibre",
+          "amount": "10g",
+          "household": "1 trozo pequeño"
+        },
+        {
+          "item": "Ajo",
+          "amount": "2 dientes",
+          "household": "2 dientes"
+        }
+      ],
+      "steps": [
+        "Bate los huevos y cocina revueltos en wok (2 min)",
+        "Retira huevos y añade aceite al wok (1 min)",
+        "Saltea zanahoria cortada en cubitos (2 min)",
+        "Añade arroz frío y separa los granos (5 min)",
+        "Incorpora guisantes y cebolleta (2 min)",
+        "Agrega huevos, soja y sésamo (3 min)",
+        "Saltea todo junto y sirve caliente (2 min)"
+      ],
+      "techniques": ["salteado-wok", "separacion-granos"],
+      "tips": "Usa arroz del día anterior que esté frío y seco. El wok debe estar muy caliente para lograr el wok hei."
+    },
+    {
+      "id": 14,
+      "name": "Curry de Pollo",
+      "region": "Oriental",
+      "country": "India",
+      "time": 45,
+      "servings": 4,
+      "glutenFree": true,
+      "image": "🍛",
+      "difficulty": "Medio",
+      "nutrition": {
+        "calories": 420,
+        "protein": 30,
+        "carbs": 35,
+        "fat": 18
+      },
+      "ingredients": [
+        {
+          "item": "Muslos de pollo",
+          "amount": "800g",
+          "household": "4 muslos grandes"
+        },
+        {
+          "item": "Leche de coco",
+          "amount": "400ml",
+          "household": "1 lata"
+        },
+        {
+          "item": "Cebolla",
+          "amount": "2 medianas",
+          "household": "2 cebollas"
+        },
+        {
+          "item": "Tomates",
+          "amount": "3 medianos",
+          "household": "3 tomates"
+        },
+        {
+          "item": "Jengibre",
+          "amount": "30g",
+          "household": "1 trozo del pulgar"
+        },
+        {
+          "item": "Ajo",
+          "amount": "4 dientes",
+          "household": "4 dientes"
+        },
+        {
+          "item": "Curry en polvo",
+          "amount": "20g",
+          "household": "4 cucharaditas"
+        },
+        {
+          "item": "Cúrcuma",
+          "amount": "5g",
+          "household": "1 cucharadita"
+        },
+        {
+          "item": "Aceite de coco",
+          "amount": "30ml",
+          "household": "2 cucharadas"
+        },
+        {
+          "item": "Arroz basmati",
+          "amount": "300g",
+          "household": "1.5 tazas"
+        }
+      ],
+      "steps": [
+        "Corta pollo en trozos y sazónalo (5 min)",
+        "Sofríe cebolla, ajo y jengibre (8 min)",
+        "Añade especias y tuesta 1 minuto",
+        "Incorpora tomate y cocina (5 min)",
+        "Agrega pollo y sella (8 min)",
+        "Vierte leche de coco y hierve a fuego lento (15 min)",
+        "Cocina arroz aparte y sirve junto (3 min)"
+      ],
+      "techniques": ["tostado-especias", "coccion-curry"],
+      "tips": "Tuesta las especias hasta que desprendan aroma. La leche de coco no debe hervir fuerte o se corta."
+    },
+    {
+      "id": 15,
+      "name": "Bibimbap",
+      "region": "Oriental",
+      "country": "Corea",
+      "time": 40,
+      "servings": 4,
+      "glutenFree": true,
+      "image": "🍲",
+      "difficulty": "Medio",
+      "nutrition": {
+        "calories": 450,
+        "protein": 22,
+        "carbs": 55,
+        "fat": 16
+      },
+      "ingredients": [
+        {
+          "item": "Arroz",
+          "amount": "300g",
+          "household": "1.5 tazas"
+        },
+        {
+          "item": "Carne de ternera",
+          "amount": "300g",
+          "household": "300g en tiras"
+        },
+        {
+          "item": "Espinacas",
+          "amount": "200g",
+          "household": "1 manojo grande"
+        },
+        {
+          "item": "Zanahoria",
+          "amount": "1 grande",
+          "household": "1 zanahoria"
+        },
+        {
+          "item": "Calabacín",
+          "amount": "1 mediano",
+          "household": "1 calabacín"
+        },
+        {
+          "item": "Champiñones",
+          "amount": "200g",
+          "household": "2 tazas cortados"
+        },
+        {
+          "item": "Huevos",
+          "amount": "4 unidades",
+          "household": "4 huevos"
+        },
+        {
+          "item": "Salsa de soja sin gluten",
+          "amount": "60ml",
+          "household": "4 cucharadas"
+        },
+        {
+          "item": "Aceite de sésamo",
+          "amount": "30ml",
+          "household": "2 cucharadas"
+        },
+        {
+          "item": "Ajo",
+          "amount": "3 dientes",
+          "household": "3 dientes"
+        },
+        {
+          "item": "Semillas de sésamo",
+          "amount": "15g",
+          "household": "2 cucharadas"
+        }
+      ],
+      "steps": [
+        "Cocina arroz y mantén caliente (15 min)",
+        "Marina la carne con soja y ajo (5 min)",
+        "Escalda espinacas y aliña con sésamo (3 min)",
+        "Saltea cada verdura por separado (12 min)",
+        "Cocina la carne marinada (5 min)",
+        "Fríe huevos con yema líquida (3 min)",
+        "Monta bowls con arroz, verduras, carne y huevo"
+      ],
+      "techniques": ["marinado", "salteado-separado"],
+      "tips": "Cada verdura se cocina por separado para mantener sus sabores únicos. Sirve con gochujang si tienes."
+    }
+  ],
+  "techniques": [
+    {
+      "id": "cremosidad-risotto",
+      "name": "Técnica de Cremosidad en Risotto",
+      "description": "El secreto está en el movimiento constante y la temperatura del caldo. Remueve en movimientos circulares y añade caldo caliente de a poco.",
+      "category": "Cocción"
+    },
+    {
+      "id": "corte-champinones",
+      "name": "Corte de Champiñones",
+      "description": "Corta los champiñones en láminas de 3-4mm. Nunca los laves, límpialos con papel húmedo para mantener su textura.",
+      "category": "Preparación"
+    },
+    {
+      "id": "corte-brunoise",
+      "name": "Corte Brunoise",
+      "description": "Corte en cubos pequeños de 2-3mm. Ideal para sofrito. Primero corta en bastones, luego en cubos uniformes.",
+      "category": "Preparación"
+    },
+    {
+      "id": "coccion-lenta",
+      "name": "Cocción Lenta",
+      "description": "Cocina a fuego bajo para desarrollar sabores. Las verduras deben pocharse sin dorarse, liberando sus jugos gradualmente.",
+      "category": "Cocción"
+    },
+    {
+      "id": "socarrat",
+      "name": "Técnica del Socarrat",
+      "description": "Los últimos 2-3 minutos de cocción de la paella a fuego fuerte para formar la costra dorada del fondo.",
+      "category": "Cocción"
+    },
+    {
+      "id": "coccion-arroz",
+      "name": "Cocción de Arroz en Paella",
+      "description": "No remover nunca el arroz una vez añadido el caldo. El movimiento debe ser solo de la sartén, no de cuchara.",
+      "category": "Cocción"
+    },
+    {
+      "id": "marcado-pescado",
+      "name": "Marcado de Pescado",
+      "description": "Sartén muy caliente, aceite que humee ligeramente. No mover el pescado hasta que se forme costra dorada.",
+      "category": "Cocción"
+    },
+    {
+      "id": "beurre-blanc",
+      "name": "Beurre Blanc",
+      "description": "Técnica para emulsionar mantequilla fría en líquidos calientes, creando salsas sedosas y brillantes.",
+      "category": "Preparación"
+    },
+    {
+      "id": "confitado",
+      "name": "Confitado",
+      "description": "Cocción lenta en aceite a baja temperatura. Las patatas deben quedar tiernas y translúcidas, nunca doradas.",
+      "category": "Cocción"
+    },
+    {
+      "id": "volteo-tortilla",
+      "name": "Volteo de Tortilla",
+      "description": "Usa un plato grande, voltea con decisión y rapidez. La práctica hace al maestro en esta técnica española.",
+      "category": "Preparación"
+    },
+    {
+      "id": "marinado-express",
+      "name": "Marinado Express",
+      "description": "Para carnes finas, 15-30 minutos son suficientes. Haz cortes superficiales para que penetre mejor el sabor.",
+      "category": "Preparación"
+    },
+    {
+      "id": "calentado-tortillas",
+      "name": "Calentado de Tortillas",
+      "description": "Directamente en llama del gas por unos segundos para sabor ahumado, o en comal seco hasta que estén flexibles.",
+      "category": "Preparación"
+    },
+    {
+      "id": "coccion-acida",
+      "name": "Cocción Ácida",
+      "description": "El ácido del limón o lima 'cocina' las proteínas del pescado, cambiando su textura sin calor.",
+      "category": "Preparación"
+    },
+    {
+      "id": "corte-juliana",
+      "name": "Corte Juliana",
+      "description": "Corte en tiras finas de 2-3mm de grosor. Ideal para cebollas en ceviche y ensaladas.",
+      "category": "Preparación"
+    },
+    {
+      "id": "plancha-sellado",
+      "name": "Sellado a la Plancha",
+      "description": "Plancha muy caliente para sellar los jugos. No mover la carne hasta formar la costra deseada.",
+      "category": "Cocción"
+    },
+    {
+      "id": "emulsion-chimichurri",
+      "name": "Emulsión de Chimichurri",
+      "description": "Mezcla gradual de aceite con vinagre y hierbas. Debe quedar homogéneo pero no batido en exceso.",
+      "category": "Preparación"
+    },
+    {
+      "id": "masa-arepa",
+      "name": "Masa de Arepa",
+      "description": "Agua tibia, sal y harina. Amasar hasta obtener masa suave que no se pegue en las manos.",
+      "category": "Preparación"
+    },
+    {
+      "id": "desmechado",
+      "name": "Desmechado de Pollo",
+      "description": "Pollo cocido y frío se desmecha fácilmente con las manos o dos tenedores, siguiendo la fibra.",
+      "category": "Preparación"
+    },
+    {
+      "id": "coccion-quinoa",
+      "name": "Cocción de Quinoa",
+      "description": "Enjuagar hasta que el agua salga clara, luego cocinar 1:2 con agua. Debe quedar suelta y translúcida.",
+      "category": "Cocción"
+    },
+    {
+      "id": "vinagreta",
+      "name": "Vinagreta Básica",
+      "description": "Proporción 3:1 de aceite a ácido. Emulsiona temporalmente batiendo vigorosamente antes de servir.",
+      "category": "Preparación"
+    },
+    {
+      "id": "salteado-wok",
+      "name": "Salteado en Wok",
+      "description": "Wok humeante, ingredientes secos, movimiento constante. Cocinar en pequeñas cantidades para mantener temperatura.",
+      "category": "Cocción"
+    },
+    {
+      "id": "hidratado-fideos",
+      "name": "Hidratado de Fideos de Arroz",
+      "description": "Agua caliente (no hirviendo) hasta que estén flexibles pero firmes. Se terminan de cocinar en el wok.",
+      "category": "Preparación"
+    },
+    {
+      "id": "glaseado",
+      "name": "Técnica de Glaseado",
+      "description": "Reduce la salsa a fuego medio-bajo hasta que se espese y brille. Mueve la sartén para cubrir uniformemente.",
+      "category": "Cocción"
+    },
+    {
+      "id": "separacion-granos",
+      "name": "Separación de Granos de Arroz",
+      "description": "Usar arroz frío del día anterior. Romper grumos con espátula o palillos mientras salteas.",
+      "category": "Preparación"
+    },
+    {
+      "id": "tostado-especias",
+      "name": "Tostado de Especias",
+      "description": "Especias secas en sartén caliente hasta que desprendan aroma, unos 30-60 segundos. No dejar quemar.",
+      "category": "Preparación"
+    },
+    {
+      "id": "coccion-curry",
+      "name": "Cocción de Curry",
+      "description": "Fuego lento después de añadir líquidos. Permitir que los sabores se integren sin hervir violentamente.",
+      "category": "Cocción"
+    },
+    {
+      "id": "marinado",
+      "name": "Marinado Básico",
+      "description": "Ácido + aceite + especias. Tiempo según grosor: pescado 15min, pollo 30min, carne roja 1-2 horas.",
+      "category": "Preparación"
+    },
+    {
+      "id": "salteado-separado",
+      "name": "Salteado por Separado",
+      "description": "Cada ingrediente se cocina individualmente para preservar texturas y sabores únicos. Mezclar al final.",
+      "category": "Cocción"
+    }
+  ],
+  "measurementConversions": [
+    {
+      "ingredient": "Harina de trigo",
+      "cup": "120g",
+      "tablespoon": "8g",
+      "density": "ligera"
+    },
+    {
+      "ingredient": "Azúcar blanco",
+      "cup": "200g",
+      "tablespoon": "12g",
+      "density": "media"
+    },
+    {
+      "ingredient": "Arroz crudo",
+      "cup": "180g",
+      "tablespoon": "12g",
+      "density": "media"
+    },
+    {
+      "ingredient": "Aceite de oliva",
+      "cup": "200ml",
+      "tablespoon": "15ml",
+      "density": "líquida"
+    },
+    {
+      "ingredient": "Leche",
+      "cup": "240ml",
+      "tablespoon": "15ml",
+      "density": "líquida"
+    },
+    {
+      "ingredient": "Mantequilla",
+      "cup": "225g",
+      "tablespoon": "14g",
+      "density": "grasa"
+    },
+    {
+      "ingredient": "Queso rallado",
+      "cup": "100g",
+      "tablespoon": "6g",
+      "density": "ligera"
+    },
+    {
+      "ingredient": "Cebolla picada",
+      "cup": "150g",
+      "tablespoon": "10g",
+      "density": "media"
+    }
+  ],
+  "householdEquivalents": [
+    {
+      "measure": "1 taza de café",
+      "equivalent": "150ml",
+      "description": "Taza estándar de café o té"
+    },
+    {
+      "measure": "1 taza grande",
+      "equivalent": "250ml",
+      "description": "Taza de desayuno grande"
+    },
+    {
+      "measure": "1 vaso de agua",
+      "equivalent": "200ml",
+      "description": "Vaso estándar de mesa"
+    },
+    {
+      "measure": "1 cucharada",
+      "equivalent": "15ml",
+      "description": "Cuchara de sopa colmada"
+    },
+    {
+      "measure": "1 cucharadita",
+      "equivalent": "5ml",
+      "description": "Cucharilla de café colmada"
+    },
+    {
+      "measure": "1 cebolla mediana",
+      "equivalent": "150g",
+      "description": "Cebolla del tamaño de una pelota de ping-pong"
+    },
+    {
+      "measure": "1 tomate mediano",
+      "equivalent": "120g",
+      "description": "Tomate que cabe en la palma de la mano"
+    },
+    {
+      "measure": "1 pechuga de pollo",
+      "equivalent": "200g",
+      "description": "Pechuga estándar sin hueso"
+    },
+    {
+      "measure": "1 diente de ajo",
+      "equivalent": "3g",
+      "description": "Diente mediano pelado"
+    },
+    {
+      "measure": "1 limón",
+      "equivalent": "60ml zumo",
+      "description": "Limón mediano, aprox. 4 cucharadas de zumo"
+    }
+  ]
+}Arroz arborio",
+          "amount": "300g",
+          "household": "1.5 tazas de café"
+        },
+        {
+          "item": "Champiñones mixtos",
+          "amount": "400g",
+          "household": "4 tazas cortados"
+        },
+        {
+          "item": "Caldo de verduras",
+          "amount": "1L",
+          "household": "4 tazas grandes"
+        },
+        {
+          "item": "Cebolla",
+          "amount": "1 mediana",
+          "household": "1 cebolla mediana"
+        },
+        {
+          "item": "Vino blanco",
+          "amount": "100ml",
+          "household": "1/2 taza pequeña"
+        },
+        {
+          "item": "Queso parmesano",
+          "amount": "100g",
+          "household": "1 taza rallado"
+        },
+        {
+          "item": "Mantequilla",
+          "amount": "50g",
+          "household": "3 cucharadas"
+        },
+        {
+          "item": "Aceite de oliva",
+          "amount": "30ml",
+          "household": "2 cucharadas"
+        }
+      ],
+      "steps": [
+        "Calienta el caldo y mantén caliente (5 min)",
+        "Sofríe la cebolla picada en aceite hasta transparente (3 min)",
+        "Añade los champiñones y cocina hasta dorar (5 min)",
+        "Incorpora el arroz y tuesta 2 minutos removiendo",
+        "Vierte el vino y deja evaporar (2 min)",
+        "Añade caldo caliente poco a poco, removiendo constantemente (15 min)",
+        "Incorpora mantequilla y parmesano al final (2 min)"
+      ],
+      "techniques": ["cremosidad-risotto", "corte-champinones"],
+      "tips": "La clave está en remover constantemente y añadir el caldo poco a poco para liberar el almidón del arroz."
+    },
+    {
+      "id": 2,
+      "name": "Ratatouille",
+      "region": "Europa",
+      "country": "Francia",
+      "time": 50,
+      "servings": 4,
+      "glutenFree": true,
+      "image": "🍆",
+      "difficulty": "Fácil",
+      "nutrition": {
+        "calories": 220,
+        "protein": 8,
+        "carbs": 25,
+        "fat": 12
+      },
+      "ingredients": [
+        {
+          "item": "Berenjena",
+          "amount": "1 grande",
+          "household": "1 berenjena grande"
+        },
+        {
+          "item": "Calabacín",
+          "amount": "2 medianos",
+          "household": "2 calabacines"
+        },
+        {
+          "item": "Pimiento rojo",
+          "amount": "1 unidad",
+          "household": "1 pimiento"
+        },
+        {
+          "item": "Tomates",
+          "amount": "4 medianos",
+          "household": "4 tomates"
+        },
+        {
+          "item": "Cebolla",
+          "amount": "1 grande",
+          "household": "1 cebolla grande"
+        },
+        {
+          "item": "Ajo",
+          "amount": "3 dientes",
+          "household": "3 dientes"
+        },
+        {
+          "item": "Hierbas provenzales",
+          "amount": "10g",
+          "household": "2 cucharaditas"
+        },
+        {
+          "item": "Aceite de oliva",
+          "amount": "60ml",
+          "household": "4 cucharadas"
+        }
+      ],
+      "steps": [
+        "Corta todas las verduras en cubos medianos (10 min)",
+        "Sofríe la cebolla y ajo en aceite (5 min)",
+        "Añade berenjena y cocina 8 minutos",
+        "Incorpora calabacín y pimiento (8 min)",
+        "Agrega tomates y hierbas (15 min)",
+        "Cocina a fuego lento hasta que esté tierno (4 min)"
+      ],
+      "techniques": ["corte-brunoise", "coccion-lenta"],
+      "tips": "Sala la berenjena cortada y déjala reposar 10 minutos antes de cocinar para eliminar el amargor."
+    },
+    {
+      "id": 3,
+      "name": "Paella de Verduras",
+      "region": "Europa",
+      "country": "España",
+      "time": 45,
+      "servings": 4,
+      "glutenFree": true,
+      "image": "🥘",
+      "difficulty": "Medio",
+      "nutrition": {
+        "calories": 350,
+        "protein": 10,
+        "carbs": 55,
+        "fat": 12
+      },
+      "ingredients": [
+        {
+          "item": "Arroz bomba",
+          "amount": "400g",
+          "household": "2 tazas de café"
+        },
+        {
+          "item": "Caldo de verduras",
+          "amount": "900ml",
+          "household": "3.5 tazas grandes"
+        },
+        {
+          "item": "Judías verdes",
+          "amount": "200g",
+          "household": "2 tazas troceadas"
+        },
+        {
+          "item": "Pimiento rojo",
+          "amount": "1 unidad",
+          "household": "1 pimiento"
+        },
+        {
+          "item": "Tomate rallado",
+          "amount": "150g",
+          "household": "1 tomate grande rallado"
+        },
+        {
+          "item": "Azafrán",
+          "amount": "0.2g",
+          "household": "1 pellizco"
+        },
+        {
+          "item": "Aceite de oliva",
+          "amount": "60ml",
+          "household": "4 cucharadas"
+        },
+        {
+          "item": "Ajo",
+          "amount": "3 dientes",
+          "household": "3 dientes"
+        }
+      ],
+      "steps": [
+        "Calienta aceite en paellera y sofríe verduras (8 min)",
+        "Añade tomate rallado y cocina (3 min)",
+        "Incorpora arroz y tuesta (2 min)",
+        "Vierte caldo caliente con azafrán (2 min)",
+        "Cocina a fuego fuerte 10 minutos",
+        "Reduce fuego y cocina 15 minutos más",
+        "Deja reposar 5 minutos antes de servir"
+      ],
+      "techniques": ["socarrat", "coccion-arroz"],
+      "tips": "No remover el arroz una vez añadido el caldo. El socarrat se forma en los últimos minutos a fuego fuerte."
+    },
+    {
+      "id": 4,
+      "name": "Salmón al Limón",
+      "region": "Europa",
+      "country": "Nórdico",
+      "time": 25,
+      "servings": 4,
+      "glutenFree": true,
+      "image": "🐟",
+      "difficulty": "Fácil",
+      "nutrition": {
+        "calories": 280,
+        "protein": 35,
+        "carbs": 5,
+        "fat": 14
+      },
+      "ingredients": [
+        {
+          "item": "Filetes de salmón",
+          "amount": "600g",
+          "household": "4 filetes de 150g"
+        },
+        {
+          "item": "Limones",
+          "amount": "2 unidades",
+          "household": "2 limones"
+        },
+        {
+          "item": "Eneldo fresco",
+          "amount": "20g",
+          "household": "1 manojo pequeño"
+        },
+        {
+          "item": "Mantequilla",
+          "amount": "40g",
+          "household": "3 cucharadas"
+        },
+        {
+          "item": "Aceite de oliva",
+          "amount": "30ml",
+          "household": "2 cucharadas"
+        },
+        {
+          "item": "Sal marina",
+          "amount": "5g",
+          "household": "1 cucharadita"
+        },
+        {
+          "item": "Pimienta negra",
+          "amount": "2g",
+          "household": "1/2 cucharadita"
+        }
+      ],
+      "steps": [
+        "Seca los filetes y sazónalos (2 min)",
+        "Calienta aceite en sartén antiadherente (1 min)",
+        "Marca el salmón por la piel 4 minutos",
+        "Voltea y cocina 3 minutos más",
+        "Añade mantequilla, zumo de limón y eneldo (2 min)",
+        "Baña el pescado con la salsa (1 min)",
+        "Sirve inmediatamente con rodajas de limón"
+      ],
+      "techniques": ["marcado-pescado", "beurre-blanc"],
+      "tips": "No muevas el salmón hasta que se forme una costra dorada. La piel debe quedar crujiente."
+    },
+    {
+      "id": 5,
+      "name": "Tortilla Española",
+      "region": "Europa",
+      "country": "España",
+      "time": 30,
+      "servings": 4,
+      "glutenFree": true,
+      "image": "🥚",
+      "difficulty": "Medio",
+      "nutrition": {
+        "calories": 320,
+        "protein": 18,
+        "carbs": 25,
+        "fat": 18
+      },
+      "ingredients": [
+        {
+          "item": "Patatas",
+          "amount": "600g",
+          "household": "4 patatas medianas"
+        },
+        {
+          "item": "Huevos",
+          "amount": "6 unidades",
+          "household": "6 huevos"
+        },
+        {
+          "item": "Cebolla",
+          "amount": "1 mediana",
+          "household": "1 cebolla mediana"
+        },
+        {
+          "item": "Aceite de oliva",
+          "amount": "200ml",
+          "household": "1 vaso de agua"
+        },
+        {
+          "item": "Sal",
+          "amount": "8g",
+          "household": "1.5 cucharaditas"
+        }
+      ],
+      "steps": [
+        "Pela y corta patatas en láminas finas (5 min)",
+        "Corta cebolla en juliana (2 min)",
+        "Confita patatas y cebolla en aceite a fuego lento (15 min)",
+        "Escurre y mezcla con huevos batidos (2 min)",
+        "Cocina en sartén antiadherente 3 minutos",
+        "Voltea con plato y cocina 2 minutos más",
+        "Deja reposar 1 minuto antes de servir"
+      ],
+      "techniques": ["confitado", "volteo-tortilla"],
+      "tips": "Las patatas deben quedar tiernas, no doradas. El punto perfecto es cuando el centro queda ligeramente cremoso."
+    },
+    {
+      "id": 6,
+      "name": "Tacos de Pollo",
+      "region": "América",
+      "country": "México",
+      "time": 30,
+      "servings": 4,
+      "glutenFree": true,
+      "image": "🌮",
+      "difficulty": "Fácil",
+      "nutrition": {
+        "calories": 420,
+        "protein": 25,
+        "carbs": 35,
+        "fat": 18
+      },
+      "ingredients": [
+        {
+          "item": "Pechugas de pollo",
+          "amount": "500g",
+          "household": "2 pechugas grandes"
+        },
+        {
+          "item": "Tortillas de maíz",
+          "amount": "12 unidades",
+          "household": "12 tortillas"
+        },
+        {
+          "item": "Cebolla morada",
+          "amount": "1 pequeña",
+          "household": "1/2 cebolla mediana"
+        },
+        {
+          "item": "Cilantro",
+          "amount": "1 manojo",
+          "household": "1 manojo pequeño"
+        },
+        {
+          "item": "Limones",
+          "amount": "3 unidades",
+          "household": "3 limones"
+        },
+        {
+          "item": "Comino",
+          "amount": "5g",
+          "household": "1 cucharadita"
+        },
+        {
+          "item": "Pimentón",
+          "amount": "5g",
+          "household": "1 cucharadita"
+        },
+        {
+          "item": "Aceite",
+          "amount": "30ml",
+          "household": "2 cucharadas"
+        }
+      ],
+      "steps": [
+        "Corta el pollo en tiras y sazónalo (5 min)",
+        "Cocina el pollo en sartén caliente (8 min)",
+        "Pica cebolla y cilantro finamente (3 min)",
+        "Calienta tortillas en comal (3 min)",
+        "Monta tacos con pollo, cebolla y cilantro (5 min)",
+        "Sirve con gajos de limón (1 min)"
+      ],
+      "techniques": ["marinado-express", "calentado-tortillas"],
+      "tips": "Calienta las tortillas directamente en la llama del gas para darles sabor ahumado."
+    },
+    {
+      "id": 7,
+      "name": "Ceviche",
+      "region": "América",
+      "country": "Perú",
+      "time": 25,
+      "servings": 4,
+      "glutenFree": true,
+      "image": "🐟",
+      "difficulty": "Fácil",
+      "nutrition": {
+        "calories": 180,
+        "protein": 28,
+        "carbs": 8,
+        "fat": 4
+      },
+      "ingredients": [
+        {
+          "item": "Pescado blanco",
+          "amount": "500g",
+          "household": "500g en filetes"
+        },
+        {
+          "item": "Limas",
+          "amount": "8 unidades",
+          "household": "8 limas"
+        },
+        {
+          "item": "Cebolla morada",
+          "amount": "1 mediana",
+          "household": "1 cebolla mediana"
+        },
+        {
+          "item": "Ají amarillo",
+          "amount": "2 unidades",
+          "household": "2 ajíes pequeños"
+        },
+        {
+          "item": "Cilantro",
+          "amount": "1 manojo",
+          "household": "1 manojo pequeño"
+        },
+        {
+          "item": "Jengibre",
+          "amount": "10g",
+          "household": "1 trozo pequeño"
+        },
+        {
+          "item": "Batata",
+          "amount": "2 medianas",
+          "household": "2 batatas"
+        },
+        {
+          "item": "Maíz",
+          "amount": "200g",
+          "household": "1 taza de granos"
+        }
+      ],
+      "steps": [
+        "Corta el pescado en cubos de 1cm (5 min)",
+        "Exprime las limas y reserva el jugo (3 min)",
+        "Corta cebolla en juliana fina (2 min)",
+        "Mezcla pescado con jugo de lima (1 min)",
+        "Deja marinar en refrigerador 15 minutos",
+        "Añade cebolla, ají y cilantro (2 min)",
+        "Sirve con batata y maíz hervidos"
+      ],
+      "techniques": ["coccion-acida", "corte-juliana"],
+      "tips": "El pescado debe estar muy fresco. La cocción ácida cambia la textura en 15-20 minutos."
+    },
+    {
+      "id": 8,
+      "name": "Pollo a la Plancha con Chimichurri",
+      "region": "América",
+      "country": "Argentina",
+      "time": 25,
+      "servings": 4,
+      "glutenFree": true,
+      "image": "🍗",
+      "difficulty": "Fácil",
+      "nutrition": {
+        "calories": 380,
+        "protein": 42,
+        "carbs": 3,
+        "fat": 22
+      },
+      "ingredients": [
+        {
+          "item": "Pechugas de pollo",
+          "amount": "800g",
+          "household": "4 pechugas"
+        },
+        {
+          "item": "Perejil",
+          "amount": "100g",
+          "household": "2 manojos"
+        },
+        {
+          "item": "Cilantro",
+          "amount": "50g",
+          "household": "1 manojo"
+        },
+        {
+          "item": "Ajo",
+          "amount": "4 dientes",
+          "household": "4 dientes"
+        },
+        {
+          "item": "Vinagre de vino",
+          "amount": "60ml",
+          "household": "4 cucharadas"
+        },
+        {
+          "item": "Aceite de oliva",
+          "amount": "120ml",
+          "household": "8 cucharadas"
+        },
+        {
+          "item": "Oregano",
+          "amount": "5g",
+          "household": "1 cucharadita"
+        },
+        {
+          "item": "Ají molido",
+          "amount": "3g",
+          "household": "1/2 cucharadita"
+        }
+      ],
+      "steps": [
+        "Pica finamente perejil, cilantro y ajo (5 min)",
+        "Mezcla con aceite, vinagre y especias para chimichurri (2 min)",
+        "Sazón el pollo con sal y pimienta (1 min)",
+        "Cocina en plancha caliente 6 minutos por lado",
+        "Deja reposar 3 minutos",
+        "Sirve bañado con chimichurri abundante"
+      ],
+      "techniques": ["plancha-sellado", "emulsion-chimichurri"],
+      "tips": "El chimichurri mejora si reposa 30 minutos. Sirve el pollo caliente con la salsa fría."
+    },
+    {
+      "id": 9,
+      "name": "Arepa Reina Pepiada",
+      "region": "América",
+      "country": "Venezuela",
+      "time": 35,
+      "servings": 4,
+      "glutenFree": true,
+      "image": "🫓",
+      "difficulty": "Medio",
+      "nutrition": {
+        "calories": 420,
+        "protein": 25,
+        "carbs": 45,
+        "fat": 16
+      },
+      "ingredients": [
+        {
+          "item": "Harina de maíz precocida",
+          "amount": "300g",
+          "household": "2 tazas"
+        },
+        {
+          "item": "Pechuga de pollo",
+          "amount": "400g",
+          "household": "2 pechugas"
+        },
+        {
+          "item": "Aguacate",
+          "amount": "2 unidades",
+          "household": "2 aguacates maduros"
+        },
+        {
+          "item": "Mayonesa",
+          "amount": "60g",
+          "household": "4 cucharadas"
+        },
+        {
+          "item": "Agua",
+          "amount": "400ml",
+          "household": "1.5 tazas"
+        },
+        {
+          "item": "Sal",
+          "amount": "8g",
+          "household": "1.5 cucharaditas"
+        },
+        {
+          "item": "Cilantro",
+          "amount": "20g",
+          "household": "1/2 manojo"
+        }
+      ],
+      "steps": [
+        "Hierve el pollo con sal hasta cocinar (15 min)",
+        "Desmecha el pollo enfriado (5 min)",
+        "Mezcla harina con agua tibia y sal (3 min)",
+        "Forma 8 arepas y cocina en plancha (8 min)",
+        "Machaca aguacate con mayonesa (2 min)",
+        "Mezcla pollo con aguacate y cilantro (2 min)",
+        "Abre arepas y rellena generosamente"
+      ],
+      "techniques": ["masa-arepa", "desmechado"],
+      "tips": "La masa debe quedar suave y manejable. Las arepas están listas cuando suenan huecas al golpear."
+    },
+    {
+      "id": 10,
+      "name": "Bowl de Quinoa",
+      "region": "América",
+      "country": "Fusión",
+      "time": 40,
+      "servings": 4,
+      "glutenFree": true,
+      "image": "🥗",
+      "difficulty": "Fácil",
+      "nutrition": {
+        "calories": 380,
+        "protein": 15,
+        "carbs": 50,
+        "fat": 14
+      },
+      "ingredients": [
+        {
+          "item": "Quinoa",
+          "amount": "300g",
+          "household": "1.5 tazas"
+        },
+        {
+          "item": "Frijoles negros",
+          "amount": "400g",
+          "household": "1 lata grande"
+        },
+        {
+          "item": "Aguacate",
+          "amount": "2 unidades",
+          "household": "2 aguacates"
+        },
+        {
+          "item": "Tomates cherry",
+          "amount": "200g",
+          "household": "1 tarrina"
+        },
+        {
+          "item": "Maíz",
+          "amount": "150g",
+          "household": "1 taza de granos"
+        },
+        {
+          "item": "Lima",
+          "amount": "2 unidades",
+          "household": "2 limas"
+        },
+        {
+          "item": "Aceite de oliva",
+          "amount": "45ml",
+          "household": "3 cucharadas"
+        },
+        {
+          "item": "Cilantro",
+          "amount": "30g",
+          "household": "1 manojo pequeño"
+        }
+      ],
+      "steps": [
+        "Enjuaga y cocina quinoa en agua (15 min)",
+        "Escurre y enjuaga frijoles (2 min)",
+        "Corta tomates por la mitad (2 min)",
+        "Prepara vinagreta con lima y aceite (3 min)",
+        "Deja enfriar quinoa (10 min)",
+        "Monta bowls con todos los ingredientes (5 min)",
+        "Aliña con vinagreta y cilantro"
+      ],
+      "techniques": ["coccion-quinoa", "vinagreta"],
+      "tips": "Enjuaga bien la quinoa antes de cocinar para eliminar el sabor amargo natural."
+    },
+    {
+      "id": 11,
+      "name": "Pad Thai con Fideos de Arroz",
+      "region": "Oriental",
+      "country": "Tailandia",
+      "time": 25,
+      "servings": 4,
+      "glutenFree": true,
+      "image": "🍜",
+      "difficulty": "Medio",
+      "nutrition": {
+        "calories": 450,
+        "protein": 20,
+        "carbs": 55,
+        "fat": 16
+      },
+      "ingredients": [
+        {
+          "item": "Fideos de arroz",
+          "amount": "300g",
+          "household": "300g secos"
+        },
+        {
+          "item": "Pollo",
+          "amount": "300g",
+          "household": "1.5 pechugas"
+        },
+        {
+          "item": "Huevos",
+          "amount": "2 unidades",
+          "household": "2 huevos"
+        },
+        {
+          "item": "Brotes de soja",
+          "amount": "150g",
+          "household": "2 tazas"
+        },
+        {
+          "item": "Salsa de pescado",
+          "amount": "30ml",
+          "household": "2 cucharadas"
+        },
+        {
+          "item": "Azúcar moreno",
+          "amount": "30g",
+          "household": "2 cucharadas"
+        },
+        {
+          "item": "Cacahuetes",
+          "amount": "60g",
+          "household": "1/2 taza"
+        },
+        {
+          "item": "Lima",
+          "amount": "2 unidades",
+          "household": "2 limas"
+        }
+      ],
+      "steps": [
+        "Remoja los fideos en agua caliente hasta ablandar (10 min)",
+        "Corta el pollo en tiras finas (3 min)",
+        "Cocina el pollo en wok o sartén grande (5 min)",
+        "Bate los huevos y agrégalos al wok (2 min)",
+        "Incorpora fideos escurridos y salsas (3 min)",
+        "Añade brotes de soja y saltea (2 min)",
+        "Sirve con cacahuetes y gajos de lima"
+      ],
+      "techniques": ["salteado-wok", "hidratado-fideos"],
+      "tips": "El wok debe estar muy caliente. Si no tienes salsa de pescado, puedes usar salsa de soja con una pizca de anchoas."
+    },
+    {
+      "id": 12,
+      "name": "Pollo Teriyaki",
+      "region": "Oriental",
+      "country": "Japón",
+      "time": 35,
+      "servings": 4,
+      "glutenFree": true,
+      "image": "🍗",
+      "difficulty": "Fácil",
+      "nutrition": {
+        "calories": 380,
+        "protein": 35,
+        "carbs": 28,
+        "fat": 14
+      },
+      "ingredients": [
+        {
+          "item": "Muslos de pollo",
+          "amount": "800g",
+          "household": "4 muslos grandes"
+        },
+        {
+          "item": "Salsa de soja sin gluten",
+          "amount": "80ml",
+          "household": "5 cucharadas"
+        },
+        {
+          "item": "Mirin",
+          "amount": "60ml",
+          "household": "4 cucharadas"
+        },
+        {
+          "item": "Azúcar",
+          "amount": "40g",
+          "household": "3 cucharadas"
+        },
+        {
+          "item": "Jengibre",
+          "amount": "20g",
+          "household": "1 trozo del pulgar"
+        },
+        {
+          "item": "Ajo",
+          "amount": "2 dientes",
+          "household": "2 dientes"
+        },
+        {
+          "item": "Aceite de sésamo",
+          "amount": "15ml",
+          "household": "1 cucharada"
+        },
+        {
+          "item": "Arroz",
+          "amount": "300g",
+          "household": "1.5 tazas"
+        }
+      ],
+      "steps": [
+        "Mezcla soja, mirin, azúcar, jengibre y ajo para la salsa (3 min)",
+        "Marca el pollo en sartén con aceite (8 min)",
+        "Añade la salsa teriyaki al pollo (2 min)",
+        "Cocina a fuego medio hasta glasear (15 min)",
+        "Cocina el arroz aparte (15 min)",
+        "Sirve el pollo glaseado sobre arroz (2 min)"
+      ],
+      "techniques": ["glaseado", "marinado-express"],
+      "tips": "Si no tienes mirin, puedes sustituirlo por vino blanco dulce o agregar una cucharadita extra de azúcar."
+    },
+    {
+      "id": 13,
+      "name": "Fried Rice",
+      "region": "Oriental",
+      "country": "China",
+      "time": 20,
+      "servings": 4,
+      "glutenFree": true,
+      "image": "🍚",
+      "difficulty": "Fácil",
+      "nutrition": {
+        "calories": 320,
+        "protein": 12,
+        "carbs": 45,
+        "fat": 10
+      },
+      "ingredients": [
+        {
+          "item": "Arroz cocido del día anterior",
+          "amount": "600g",
+          "household": "3 tazas de arroz cocido"
+        },
+        {
+          "item": "Huevos",
+          "amount": "3 unidades",
+          "household": "3 huevos"
+        },
+        {
+          "item": "Guisantes",
+          "amount": "100g",
+          "household": "1/2 taza"
+        },
+        {
+          "item": "Zanahoria",
+          "amount": "1 mediana",
+          "household": "1 zanahoria"
+        },
+        {
+          "item": "Cebolleta",
+          "amount": "3 unidades",
+          "household": "3 cebolletas"
+        },
+        {
+          "item": "
