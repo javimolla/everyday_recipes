@@ -46,9 +46,9 @@ export function FilterBar({
               className="w-full sm:w-auto pl-3 pr-8 py-2 border border-gray-200 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent appearance-none bg-white text-sm min-w-[110px]"
             >
               <option value="">Regiones</option>
-              <option value="Europa">Europa</option>
-              <option value="América">América</option>
-              <option value="Oriental">Oriental</option>
+              <option value="Europe">Europa</option>
+              <option value="America">América</option>
+              <option value="Asia">Oriental</option>
             </select>
           </div>
 

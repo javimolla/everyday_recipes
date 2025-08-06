@@ -1,13 +1,14 @@
 export interface Recipe {
   id: string;
   name: string;
-  region: 'Europa' | 'América' | 'Oriental';
+  region: 'Europe' | 'America' | 'Asia';
   country: string;
   time: number;
   servings: number;
   glutenFree: boolean;
   image: string;
-  difficulty: 'Fácil' | 'Medio' | 'Difícil';
+  difficulty: 'Easy' | 'Medium' | 'Hard';
+  isUserCreated?: boolean;
   nutrition: {
     calories: number;
     protein: number;
@@ -29,13 +30,13 @@ export const recipes: Recipe[] = [
   {
     id: '1',
     name: 'Paella Valenciana Sin Gluten',
-    region: 'Europa',
+    region: 'Europe',
     country: 'España',
     time: 45,
     servings: 4,
     glutenFree: true,
     image: '🥘',
-    difficulty: 'Medio',
+    difficulty: 'Medium',
     nutrition: {
       calories: 520,
       protein: 28,
@@ -66,13 +67,13 @@ export const recipes: Recipe[] = [
   {
     id: '2',
     name: 'Risotto de Setas',
-    region: 'Europa',
+    region: 'Europe',
     country: 'Italia',
     time: 35,
     servings: 4,
     glutenFree: true,
     image: '🍄',
-    difficulty: 'Medio',
+    difficulty: 'Medium',
     nutrition: {
       calories: 450,
       protein: 12,
@@ -103,13 +104,13 @@ export const recipes: Recipe[] = [
   {
     id: '3',
     name: 'Moussaka Sin Gluten',
-    region: 'Europa',
+    region: 'Europe',
     country: 'Grecia',
     time: 60,
     servings: 4,
     glutenFree: true,
     image: '🍆',
-    difficulty: 'Difícil',
+    difficulty: 'Hard',
     nutrition: {
       calories: 580,
       protein: 32,
@@ -140,13 +141,13 @@ export const recipes: Recipe[] = [
   {
     id: '4',
     name: 'Salmón Noruego al Eneldo',
-    region: 'Europa',
+    region: 'Europe',
     country: 'Noruega',
     time: 25,
     servings: 4,
     glutenFree: true,
     image: '🐟',
-    difficulty: 'Fácil',
+    difficulty: 'Easy',
     nutrition: {
       calories: 420,
       protein: 35,
@@ -174,13 +175,13 @@ export const recipes: Recipe[] = [
   {
     id: '5',
     name: 'Goulash Húngaro',
-    region: 'Europa',
+    region: 'Europe',
     country: 'Hungría',
     time: 50,
     servings: 4,
     glutenFree: true,
     image: '🥩',
-    difficulty: 'Medio',
+    difficulty: 'Medium',
     nutrition: {
       calories: 520,
       protein: 38,
@@ -213,13 +214,13 @@ export const recipes: Recipe[] = [
   {
     id: '6',
     name: 'Tacos de Pescado Estilo Baja',
-    region: 'América',
+    region: 'America',
     country: 'México',
     time: 30,
     servings: 4,
     glutenFree: true,
     image: '🌮',
-    difficulty: 'Medio',
+    difficulty: 'Medium',
     nutrition: {
       calories: 380,
       protein: 28,
@@ -250,13 +251,13 @@ export const recipes: Recipe[] = [
   {
     id: '7',
     name: 'Ceviche Peruano',
-    region: 'América',
+    region: 'America',
     country: 'Perú',
     time: 20,
     servings: 4,
     glutenFree: true,
     image: '🐟',
-    difficulty: 'Fácil',
+    difficulty: 'Easy',
     nutrition: {
       calories: 220,
       protein: 26,
@@ -287,13 +288,13 @@ export const recipes: Recipe[] = [
   {
     id: '8',
     name: 'Churrasco Brasileño',
-    region: 'América',
+    region: 'America',
     country: 'Brasil',
     time: 25,
     servings: 4,
     glutenFree: true,
     image: '🥩',
-    difficulty: 'Fácil',
+    difficulty: 'Easy',
     nutrition: {
       calories: 480,
       protein: 42,
@@ -323,13 +324,13 @@ export const recipes: Recipe[] = [
   {
     id: '9',
     name: 'Empanadas Argentinas Sin Gluten',
-    region: 'América',
+    region: 'America',
     country: 'Argentina',
     time: 45,
     servings: 4,
     glutenFree: true,
     image: '🥟',
-    difficulty: 'Medio',
+    difficulty: 'Medium',
     nutrition: {
       calories: 420,
       protein: 22,
@@ -360,13 +361,13 @@ export const recipes: Recipe[] = [
   {
     id: '10',
     name: 'Salmón Teriyaki Canadiense',
-    region: 'América',
+    region: 'America',
     country: 'Canadá',
     time: 30,
     servings: 4,
     glutenFree: true,
     image: '🍣',
-    difficulty: 'Fácil',
+    difficulty: 'Easy',
     nutrition: {
       calories: 450,
       protein: 38,
@@ -399,13 +400,13 @@ export const recipes: Recipe[] = [
   {
     id: '11',
     name: 'Pad Thai Sin Gluten',
-    region: 'Oriental',
+    region: 'Asia',
     country: 'Tailandia',
     time: 25,
     servings: 4,
     glutenFree: true,
     image: '🍜',
-    difficulty: 'Medio',
+    difficulty: 'Medium',
     nutrition: {
       calories: 420,
       protein: 18,
@@ -436,13 +437,13 @@ export const recipes: Recipe[] = [
   {
     id: '12',
     name: 'Curry Japonés',
-    region: 'Oriental',
+    region: 'Asia',
     country: 'Japón',
     time: 40,
     servings: 4,
     glutenFree: true,
     image: '🍛',
-    difficulty: 'Medio',
+    difficulty: 'Medium',
     nutrition: {
       calories: 480,
       protein: 25,
@@ -473,13 +474,13 @@ export const recipes: Recipe[] = [
   {
     id: '13',
     name: 'Bibimbap Coreano',
-    region: 'Oriental',
+    region: 'Asia',
     country: 'Corea del Sur',
     time: 35,
     servings: 4,
     glutenFree: true,
     image: '🍳',
-    difficulty: 'Medio',
+    difficulty: 'Medium',
     nutrition: {
       calories: 520,
       protein: 22,
@@ -510,13 +511,13 @@ export const recipes: Recipe[] = [
   {
     id: '14',
     name: 'Pollo Kung Pao',
-    region: 'Oriental',
+    region: 'Asia',
     country: 'China',
     time: 20,
     servings: 4,
     glutenFree: true,
     image: '🐔',
-    difficulty: 'Fácil',
+    difficulty: 'Easy',
     nutrition: {
       calories: 380,
       protein: 32,
@@ -547,13 +548,13 @@ export const recipes: Recipe[] = [
   {
     id: '15',
     name: 'Rendang Indonesio',
-    region: 'Oriental',
+    region: 'Asia',
     country: 'Indonesia',
     time: 55,
     servings: 4,
     glutenFree: true,
     image: '🥥',
-    difficulty: 'Difícil',
+    difficulty: 'Hard',
     nutrition: {
       calories: 520,
       protein: 35,

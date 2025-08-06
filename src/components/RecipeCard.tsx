@@ -1,30 +1,51 @@
 import React from 'react';
-import { Clock, Users, ChefHat, MapPin } from 'lucide-react';
+import { Clock, Users, ChefHat, MapPin, Trash2 } from 'lucide-react';
 import { Recipe } from '../data/recipes';
 
 interface RecipeCardProps {
   recipe: Recipe;
   onClick: () => void;
+  onDelete?: (id: string) => void;
 }
 
-export function RecipeCard({ recipe, onClick }: RecipeCardProps) {
+export function RecipeCard({ recipe, onClick, onDelete }: RecipeCardProps) {
   const difficultyColors = {
-    Fácil: 'bg-green-100 text-green-800',
-    Medio: 'bg-yellow-100 text-yellow-800',
-    Difícil: 'bg-red-100 text-red-800'
+    Easy: 'bg-green-100 text-green-800',
+    Medium: 'bg-yellow-100 text-yellow-800',
+    Hard: 'bg-red-100 text-red-800'
   };
 
   const regionColors = {
-    Europa: 'bg-blue-100 text-blue-800',
-    América: 'bg-orange-100 text-orange-800',
-    Oriental: 'bg-purple-100 text-purple-800'
+    Europe: 'bg-blue-100 text-blue-800',
+    America: 'bg-orange-100 text-orange-800',
+    Asia: 'bg-purple-100 text-purple-800'
+  };
+
+  const handleDeleteClick = (e: React.MouseEvent) => {
+    e.stopPropagation(); // Prevent card click
+    if (onDelete && recipe.isUserCreated) {
+      if (window.confirm('¿Estás seguro de que quieres eliminar esta receta?')) {
+        onDelete(recipe.id);
+      }
+    }
   };
 
   return (
     <div 
-      className="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1 overflow-hidden"
+      className="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1 overflow-hidden relative group"
       onClick={onClick}
     >
+      {/* Delete button for user-created recipes */}
+      {recipe.isUserCreated && onDelete && (
+        <button
+          onClick={handleDeleteClick}
+          className="absolute top-3 right-3 p-2 bg-red-100 text-red-600 rounded-full opacity-0 group-hover:opacity-100 hover:bg-red-200 transition-all z-10"
+          title="Eliminar receta"
+        >
+          <Trash2 className="h-4 w-4" />
+        </button>
+      )}
+      
       <div className="p-6">
         <div className="flex items-center justify-between mb-4">
           <span className="text-4xl">{recipe.image}</span>

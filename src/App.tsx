@@ -1,15 +1,18 @@
 import React, { useState, useMemo } from 'react';
-import { recipes } from './data/recipes';
 import { RecipeCard } from './components/RecipeCard';
 import { FilterBar } from './components/FilterBar';
 import { RecipeModal } from './components/RecipeModal';
 import { MeasurementModal } from './components/MeasurementModal';
 import { TechniquesModal } from './components/TechniquesModal';
 import { ShoppingListModal } from './components/ShoppingListModal';
+import { AddRecipeModal } from './components/AddRecipeModal';
+import { ImportRecipesModal } from './components/ImportRecipesModal';
 import { QuickActions } from './components/QuickActions';
+import { useRecipes } from './hooks/useRecipes';
 import { ChefHat, Globe } from 'lucide-react';
 
 function App() {
+  const { recipes, loading, error, addRecipe, deleteRecipe, importRecipes } = useRecipes();
   const [selectedRecipe, setSelectedRecipe] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedRegion, setSelectedRegion] = useState('');
@@ -18,6 +21,8 @@ function App() {
   const [showMeasurements, setShowMeasurements] = useState(false);
   const [showTechniques, setShowTechniques] = useState(false);
   const [showShoppingList, setShowShoppingList] = useState(false);
+  const [showAddRecipe, setShowAddRecipe] = useState(false);
+  const [showImportRecipes, setShowImportRecipes] = useState(false);
 
   const filteredRecipes = useMemo(() => {
     return recipes.filter(recipe => {
@@ -69,6 +74,8 @@ function App() {
           onMeasurementsClick={() => setShowMeasurements(true)}
           onTechniquesClick={() => setShowTechniques(true)}
           onShoppingListClick={() => setShowShoppingList(true)}
+          onAddRecipeClick={() => setShowAddRecipe(true)}
+          onImportRecipesClick={() => setShowImportRecipes(true)}
         />
 
         {/* Filters */}
@@ -104,6 +111,7 @@ function App() {
                 key={recipe.id}
                 recipe={recipe}
                 onClick={() => setSelectedRecipe(recipe.id)}
+                onDelete={deleteRecipe}
               />
             ))}
           </div>
@@ -163,6 +171,20 @@ function App() {
       <ShoppingListModal
         isOpen={showShoppingList}
         onClose={() => setShowShoppingList(false)}
+      />
+
+      <AddRecipeModal
+        isOpen={showAddRecipe}
+        onClose={() => setShowAddRecipe(false)}
+        onSave={addRecipe}
+        loading={loading}
+      />
+
+      <ImportRecipesModal
+        isOpen={showImportRecipes}
+        onClose={() => setShowImportRecipes(false)}
+        onImport={importRecipes}
+        loading={loading}
       />
     </div>
   );

@@ -1,17 +1,21 @@
 import React from 'react';
-import { Calculator, ChefHat, ShoppingCart } from 'lucide-react';
+import { Calculator, ChefHat, ShoppingCart, Plus, FileUp } from 'lucide-react';
 import { useShoppingList } from '../hooks/useShoppingList';
 
 interface QuickActionsProps {
   onMeasurementsClick: () => void;
   onTechniquesClick: () => void;
   onShoppingListClick: () => void;
+  onAddRecipeClick: () => void;
+  onImportRecipesClick: () => void;
 }
 
 export function QuickActions({ 
   onMeasurementsClick, 
   onTechniquesClick, 
-  onShoppingListClick 
+  onShoppingListClick,
+  onAddRecipeClick,
+  onImportRecipesClick 
 }: QuickActionsProps) {
   const { items } = useShoppingList();
   const pendingCount = items.filter(item => !item.purchased).length;
@@ -33,6 +37,22 @@ export function QuickActions({
         >
           <ChefHat className="h-4 w-4" />
           <span className="hidden sm:inline">Técnicas</span>
+        </button>
+
+        <button
+          onClick={onAddRecipeClick}
+          className="flex items-center gap-2 bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg font-medium transition-colors text-sm"
+        >
+          <Plus className="h-4 w-4" />
+          <span className="hidden sm:inline">Nueva Receta</span>
+        </button>
+
+        <button
+          onClick={onImportRecipesClick}
+          className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg font-medium transition-colors text-sm"
+        >
+          <FileUp className="h-4 w-4" />
+          <span className="hidden sm:inline">Importar</span>
         </button>
       </div>
       
