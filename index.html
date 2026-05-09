@@ -1,13 +1,458 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>App de Cocina Internacional Sin Gluten</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generative Map Art</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8fafc; overflow: hidden; }
+
+        #map { position: absolute; top: 0; left: 0; width: 100%; height: 100vh; z-index: 1; }
+
+        .left-controls { position: fixed; top: 20px; left: 20px; z-index: 1000; display: flex; flex-direction: column; gap: 16px; max-width: 320px; }
+        .right-controls { position: fixed; top: 20px; right: 20px; z-index: 1000; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+        .zoom-controls { display: flex; flex-direction: column; gap: 8px; }
+        .zoom-btn { width: 44px; height: 44px; background: white; border: 1px solid #d1d5db; border-radius: 8px; cursor: pointer; transition: all 0.2s ease; font-size: 18px; font-weight: 600; color: #1f2937; display: flex; align-items: center; justify-content: center; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .zoom-btn:hover { background: #f9fafb; border-color: #9ca3af; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .zoom-btn:active { transform: translateY(0); }
+
+        .control-group { display: flex; gap: 8px; align-items: center; }
+        .search-container { position: relative; min-width: 320px; flex: 1; }
+        .search-input { width: 100%; padding: 12px 16px 12px 48px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; background: white; transition: all 0.2s ease; }
+        .search-input:focus { outline: none; border-color: #667eea; box-shadow: 0 0 0 3px rgba(102,126,234,0.1); }
+        .search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #6b7280; font-size: 18px; }
+        .search-results { position: absolute; top: 100%; left: 0; right: 0; background: white; border: 1px solid #d1d5db; border-radius: 8px; margin-top: 8px; max-height: 300px; overflow-y: auto; display: none; box-shadow: 0 8px 24px rgba(0,0,0,0.1); z-index: 2000; }
+        .search-result-item { padding: 12px 16px; cursor: pointer; border-bottom: 1px solid #e2e8f0; transition: background-color 0.2s; }
+        .search-result-item:hover { background: #f8fafc; }
+        .search-result-item:last-child { border-bottom: none; }
+        .search-result-name { font-weight: 500; color: #1e293b; }
+        .search-result-address { font-size: 12px; color: #64748b; margin-top: 2px; }
+
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index: 2000; display: none; align-items: center; justify-content: center; animation: fadeIn 0.2s ease; }
+        .modal { background: white; border-radius: 16px; padding: 32px; max-width: 600px; width: 90%; max-height: 85vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.2); animation: slideUp 0.3s ease; }
+        .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid #e2e8f0; }
+        .modal-title { font-size: 20px; font-weight: 600; color: #1e293b; }
+        .modal-close { background: none; border: none; font-size: 24px; color: #64748b; cursor: pointer; padding: 4px; border-radius: 6px; transition: all 0.2s; }
+        .modal-close:hover { background: #f1f5f9; color: #334155; }
+
+        .palette-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 16px 0; }
+        .palette-option { border: 2px solid transparent; border-radius: 8px; padding: 12px; cursor: pointer; transition: all 0.2s; background: white; }
+        .palette-option:hover { border-color: #3b82f6; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .palette-option.selected { border-color: #3b82f6; background: #eff6ff; box-shadow: 0 0 0 3px rgba(59,130,246,0.1); }
+        .palette-colors { display: flex; gap: 4px; margin-bottom: 8px; justify-content: center; }
+        .color-swatch { width: 24px; height: 24px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.1); }
+        .palette-name { text-align: center; font-size: 12px; font-weight: 500; color: #374151; }
+
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; font-size: 14px; font-weight: 500; color: #374151; margin-bottom: 8px; }
+        .form-input, .form-select { width: 100%; padding: 12px 16px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; transition: border-color 0.2s; }
+        .form-input:focus, .form-select:focus { outline: none; border-color: #667eea; box-shadow: 0 0 0 3px rgba(102,126,234,0.1); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+        .btn { padding: 12px 24px; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+        .btn-secondary { background: #f1f5f9; color: #475569; }
+        .btn-secondary:hover { background: #e2e8f0; }
+        .btn-primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .btn-primary:hover { background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%); transform: translateY(-1px); }
+        .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+        .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3); border-top: 2px solid white; border-radius: 50%; animation: spin 1s linear infinite; vertical-align: middle; margin-right: 6px; }
+
+        .wizard-modal { min-height: 500px; max-width: 900px !important; }
+        .progress-bar { width: 100%; height: 4px; background: #e5e7eb; border-radius: 2px; overflow: hidden; margin-bottom: 16px; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #1d4ed8); border-radius: 2px; transition: width 0.3s ease; }
+        .progress-steps { display: flex; justify-content: space-between; align-items: center; }
+        .step-dot { width: 32px; height: 32px; border-radius: 50%; background: #e5e7eb; color: #6b7280; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; transition: all 0.3s; }
+        .step-dot.active { background: #3b82f6; color: white; }
+        .step-dot.completed { background: #10b981; color: white; }
+        .wizard-content { min-height: 300px; margin: 20px 0; }
+        .wizard-navigation { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; padding-top: 20px; border-top: 1px solid #e5e7eb; }
+        .step-container { display: none; }
+        .step-container.active { display: block; animation: slideUp 0.3s ease; }
+        .step-title { font-size: 20px; font-weight: 600; color: #1f2937; margin-bottom: 8px; }
+        .step-description { color: #6b7280; font-size: 14px; margin-bottom: 20px; }
+
+        .preview-box { width: 100%; aspect-ratio: 1; border: 2px dashed #d1d5db; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: #f9fafb; color: #6b7280; font-size: 14px; position: relative; overflow: hidden; }
+        .preview-box canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; }
+        .preview-placeholder { text-align: center; padding: 20px; }
+
+        .import-section { background: #f8fafc; border-radius: 12px; padding: 16px; margin-top: 16px; }
+        .import-section h4 { font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+
+        .button-group { display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px; padding-top: 20px; border-top: 1px solid #e2e8f0; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes slideInUp { from { opacity: 0; transform: translateX(-50%) translateY(20px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+        @keyframes slideOutDown { from { opacity: 1; transform: translateX(-50%) translateY(0); } to { opacity: 0; transform: translateX(-50%) translateY(20px); } }
+
+        @media (max-width: 768px) {
+            .left-controls { top: 10px; left: 10px; max-width: calc(100% - 80px); }
+            .right-controls { top: 10px; right: 10px; }
+            .search-container { min-width: auto; width: 100%; }
+            .modal { margin: 10px; width: calc(100% - 20px); padding: 20px; }
+            .form-row { grid-template-columns: 1fr; }
+            .wizard-modal { max-width: 100% !important; }
+        }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+
+    <div class="left-controls">
+        <div class="control-group" style="display:flex;align-items:flex-start;gap:12px;">
+            <div class="zoom-controls">
+                <button class="zoom-btn" id="zoomInBtn" title="Zoom In">+</button>
+                <button class="zoom-btn" id="zoomOutBtn" title="Zoom Out">−</button>
+            </div>
+            <div class="search-container" id="searchGroup">
+                <div class="search-icon">🔍</div>
+                <input type="text" id="searchInput" class="search-input" placeholder="Search location..." />
+                <div id="searchResults" class="search-results"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="right-controls">
+        <button class="zoom-btn" id="generateArtBtn" title="Generate Art" style="font-size:22px;">🎨</button>
+    </div>
+
+    <!-- Art Generation Wizard -->
+    <div id="artWizard" class="modal-overlay">
+        <div class="modal wizard-modal">
+            <div class="modal-header">
+                <h2 class="modal-title" id="wizardTitle">Generate Art — Step 1 of 5</h2>
+                <button class="modal-close" onclick="closeWizard()">&times;</button>
+            </div>
+            <div style="margin-bottom:16px;">
+                <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+                <div class="progress-steps">
+                    <span class="step-dot active" id="step1">1</span>
+                    <span class="step-dot" id="step2">2</span>
+                    <span class="step-dot" id="step3">3</span>
+                    <span class="step-dot" id="step4">4</span>
+                    <span class="step-dot" id="step5">5</span>
+                </div>
+            </div>
+            <div id="wizardContent" class="wizard-content"></div>
+            <div class="wizard-navigation">
+                <button class="btn btn-secondary" id="wizardPrevBtn" onclick="previousStep()" style="display:none;">← Back</button>
+                <button class="btn btn-secondary" onclick="closeWizard()">Cancel</button>
+                <button class="btn btn-primary" id="wizardNextBtn" onclick="nextStep()">Next →</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+    const COLOR_PALETTES = {
+        classic: {
+            highway: { motorway:"#e892a2", trunk:"#f9b29c", primary:"#fcd6a4", secondary:"#f7fabf", tertiary:"#c8facc", residential:"#f0f0f0", service:"#d0d0d0", footway:"#cccccc", cycleway:"#65c665" },
+            landuse: { forest:"#8dc56c", grass:"#cfeca8", residential:"#e0dfdf", commercial:"#efc8c8", industrial:"#ebdbe8", water:"#aad3df", park:"#c8facc" },
+            natural: { water:"#aad3df", wood:"#8dc56c", grassland:"#cfeca8", scrub:"#b5d0a0" },
+            building: { yes:"#d9d0c9", residential:"#e8ddd6", commercial:"#d4c4b8", office:"#c9b8a8", industrial:"#bfaea1", retail:"#e0d1c4", hotel:"#dccabe", school:"#f2e8db", university:"#ede0d3", hospital:"#f7ede0", church:"#e5d6c9" }
+        },
+        neon_city: {
+            highway: { motorway:"#ff006e", trunk:"#8338ec", primary:"#3a86ff", secondary:"#06ffa5", tertiary:"#ffbe0b", residential:"#666666", service:"#555555", footway:"#555555", cycleway:"#00e676" },
+            landuse: { forest:"#1b5e20", grass:"#2e7d32", residential:"#263238", commercial:"#37474f", industrial:"#455a64", water:"#006064", park:"#2e7d32" },
+            natural: { water:"#00bcd4", wood:"#388e3c", grassland:"#66bb6a", scrub:"#43a047" },
+            building: { yes:"#424242", residential:"#525252", commercial:"#9c27b0", office:"#673ab7", industrial:"#607d8b", retail:"#525252", hotel:"#525252", school:"#ff9800", university:"#ffc107", hospital:"#f44336", church:"#795548" }
+        },
+        cyberpunk: {
+            highway: { motorway:"#00ff41", trunk:"#ff073a", primary:"#00d4aa", secondary:"#ff9500", tertiary:"#9d4edd", residential:"#560bad", service:"#480ca8", footway:"#4895ef", cycleway:"#b5179e" },
+            landuse: { forest:"#0d1b2a", grass:"#1b263b", residential:"#0f0f23", commercial:"#16213e", industrial:"#1a1a2e", water:"#16213e", park:"#0f3460" },
+            natural: { water:"#001d3d", wood:"#003566", grassland:"#0353a4", scrub:"#023e7d" },
+            building: { yes:"#0a0a0a", residential:"#1a1a1a", commercial:"#ff073a", office:"#00d4aa", industrial:"#240046", retail:"#ff6d00", hotel:"#f72585", school:"#4361ee", university:"#7209b7", hospital:"#ff006e", church:"#560bad" }
+        },
+        pastel_dream: {
+            highway: { motorway:"#ff9a9e", trunk:"#fecfef", primary:"#c7ceea", secondary:"#b5ead7", tertiary:"#ffdac1", residential:"#f7f3e9", service:"#f0f4c3", footway:"#ffcdd2", cycleway:"#b5f2ea" },
+            landuse: { forest:"#a8d8a8", grass:"#c8e6c9", residential:"#f3e5f5", commercial:"#e1bee7", industrial:"#d1c4e9", water:"#b3e5fc", park:"#dcedc8" },
+            natural: { water:"#81d4fa", wood:"#a5d6a7", grassland:"#c5e1a5", scrub:"#aed581" },
+            building: { yes:"#f5f5f5", residential:"#fce4ec", commercial:"#e8eaf6", office:"#e3f2fd", industrial:"#f3e5f5", retail:"#fff3e0", hotel:"#fce4ec", school:"#e0f2f1", university:"#f1f8e9", hospital:"#ffebee", church:"#efebe9" }
+        },
+        ocean: {
+            highway: { motorway:"#1e3a8a", trunk:"#1e40af", primary:"#2563eb", secondary:"#3b82f6", tertiary:"#60a5fa", residential:"#93c5fd", service:"#bfdbfe", footway:"#1e40af", cycleway:"#2563eb" },
+            landuse: { forest:"#065f46", grass:"#10b981", residential:"#d1fae5", commercial:"#a7f3d0", industrial:"#6ee7b7", water:"#0891b2", park:"#34d399" },
+            natural: { water:"#0891b2", wood:"#065f46", grassland:"#10b981", scrub:"#059669" },
+            building: { yes:"#e0f2fe", residential:"#bae6fd", commercial:"#7dd3fc", office:"#38bdf8", industrial:"#0ea5e9", retail:"#0284c7", hotel:"#0369a1", school:"#075985", university:"#0c4a6e", hospital:"#082f49", church:"#164e63" }
+        },
+        sunset: {
+            highway: { motorway:"#7c2d12", trunk:"#ea580c", primary:"#f97316", secondary:"#fb923c", tertiary:"#fdba74", residential:"#fed7aa", service:"#fef3c7", footway:"#dc2626", cycleway:"#f59e0b" },
+            landuse: { forest:"#166534", grass:"#22c55e", residential:"#fef7cd", commercial:"#fde047", industrial:"#facc15", water:"#0ea5e9", park:"#4ade80" },
+            natural: { water:"#0ea5e9", wood:"#166534", grassland:"#22c55e", scrub:"#15803d" },
+            building: { yes:"#fef3c7", residential:"#fde68a", commercial:"#fcd34d", office:"#fbbf24", industrial:"#f59e0b", retail:"#d97706", hotel:"#b45309", school:"#92400e", university:"#78350f", hospital:"#451a03", church:"#7c2d12" }
+        },
+        forest: {
+            highway: { motorway:"#365314", trunk:"#4d7c0f", primary:"#65a30d", secondary:"#84cc16", tertiary:"#a3e635", residential:"#d9f99d", service:"#ecfccb", footway:"#166534", cycleway:"#22c55e" },
+            landuse: { forest:"#14532d", grass:"#16a34a", residential:"#f0fdf4", commercial:"#dcfce7", industrial:"#bbf7d0", water:"#0891b2", park:"#22c55e" },
+            natural: { water:"#0891b2", wood:"#14532d", grassland:"#16a34a", scrub:"#15803d" },
+            building: { yes:"#f0fdf4", residential:"#dcfce7", commercial:"#bbf7d0", office:"#86efac", industrial:"#4ade80", retail:"#22c55e", hotel:"#16a34a", school:"#15803d", university:"#166534", hospital:"#14532d", church:"#052e16" }
+        },
+        dark_mode: {
+            highway: { motorway:"#bb86fc", trunk:"#03dac6", primary:"#cf6679", secondary:"#f48fb1", tertiary:"#80cbc4", residential:"#bcaaa4", service:"#8d6e63", footway:"#c5cae9", cycleway:"#f48fb1" },
+            landuse: { forest:"#1b5e20", grass:"#2e7d32", residential:"#212121", commercial:"#424242", industrial:"#616161", water:"#0d47a1", park:"#388e3c" },
+            natural: { water:"#1565c0", wood:"#2e7d32", grassland:"#388e3c", scrub:"#43a047" },
+            building: { yes:"#303030", residential:"#424242", commercial:"#512da8", office:"#303f9f", industrial:"#455a64", retail:"#7b1fa2", hotel:"#c2185b", school:"#f57c00", university:"#fbc02d", hospital:"#d32f2f", church:"#5d4037" }
+        }
+    };
+
+    const BACKGROUNDS = { neon_city:'#0a0a0a', cyberpunk:'#000011', pastel_dream:'#fefefe', dark_mode:'#121212', classic:'#f8f8f8', ocean:'#f0f8ff', sunset:'#fff8f0', forest:'#f0fff0' };
+
+    function getColorForElement(paletteName, elementType, elementSubtype) {
+        const palette = COLOR_PALETTES[paletteName] || COLOR_PALETTES.classic;
+        const section = palette[elementType];
+        if (!section) return '#cccccc';
+        if (typeof section === 'string') return section;
+        if (elementSubtype && section[elementSubtype]) return section[elementSubtype];
+        if (elementType === 'highway') return section.residential || '#e0e0e0';
+        if (elementType === 'building') return section.yes || '#d9d0c9';
+        return Object.values(section)[0] || '#cccccc';
+    }
+
+    function rgbToHsv(r,g,b){const max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min;let h=0,s=max===0?0:d/max,v=max;if(d!==0){if(max===r)h=((g-b)/d+(g<b?6:0))/6;else if(max===g)h=((b-r)/d+2)/6;else h=((r-g)/d+4)/6;}return[h,s,v];}
+    function hsvToRgb(h,s,v){const i=Math.floor(h*6),f=h*6-i,p=v*(1-s),q=v*(1-f*s),t=v*(1-(1-f)*s);return[[v,t,p],[q,v,p],[p,v,t],[p,q,v],[t,p,v],[v,p,q]][i%6];}
+    function varyColor(color,factor){if(!color||!color.startsWith('#'))return color||'#cccccc';try{const r=parseInt(color.slice(1,3),16)/255,g=parseInt(color.slice(3,5),16)/255,b=parseInt(color.slice(5,7),16)/255;let[h,s,v]=rgbToHsv(r,g,b);h=((h+(factor-1.0)*0.2)%1.0+1.0)%1.0;s=Math.min(1,Math.max(0,s*(0.5+factor*0.5)));v=Math.min(1,Math.max(0.2,v*(0.3+factor*0.7)));const[nr,ng,nb]=hsvToRgb(h,s,v);const toHex=x=>Math.round(x*255).toString(16).padStart(2,'0');return`#${toHex(nr)}${toHex(ng)}${toHex(nb)}`;}catch{return color;}}
+    function hashString(str){let h=0;for(const c of str)h=(Math.imul(31,h)+c.charCodeAt(0))|0;return Math.abs(h);}
+    function createRng(seed){let s=(seed|0)||42;function next(){s=(Math.imul(1664525,s)+1013904223)|0;return(s>>>0)/4294967296;}return{random:next,uniform:(a,b)=>a+next()*(b-a),choice:arr=>arr[Math.floor(next()*arr.length)]};}
+    function calculateBbox(lat,lon,radiusKm){const latOffset=radiusKm/111.0,lonOffset=radiusKm/(111.0*Math.cos(lat*Math.PI/180));return[lat-latOffset,lon-lonOffset,lat+latOffset,lon+lonOffset];}
+    function createProjection(centerLat,centerLon,radiusKm,w,h){const latRange=2*radiusKm/111.0,lonRange=2*radiusKm/(111.0*Math.cos(centerLat*Math.PI/180));return(lat,lon)=>[(lon-centerLon)/lonRange*w+w/2,(centerLat-lat)/latRange*h+h/2];}
+
+    const OVERPASS_ENDPOINTS=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
+
+    async function fetchOSMData(lat,lon,radiusKm){
+        const[s,w,n,e]=calculateBbox(lat,lon,radiusKm);
+        const bbox=`${s.toFixed(6)},${w.toFixed(6)},${n.toFixed(6)},${e.toFixed(6)}`;
+        const query=`[out:json][timeout:60];(way["highway"](${bbox});way["landuse"](${bbox});way["natural"](${bbox});way["building"](${bbox});way["railway"](${bbox}););out geom;`;
+        for(const endpoint of OVERPASS_ENDPOINTS){
+            try{
+                const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:`data=${encodeURIComponent(query)}`});
+                if(!res.ok)continue;
+                const data=await res.json();
+                return processOSMData(data);
+            }catch(e){console.warn(`Overpass endpoint failed: ${endpoint}`,e);}
+        }
+        throw new Error('All Overpass API endpoints failed. Check your internet connection.');
+    }
+
+    function processOSMData(data){
+        const result={highways:[],landuse:[],natural:[],buildings:[],railways:[]};
+        for(const el of(data.elements||[])){
+            if(el.type!=='way'||!el.geometry||el.geometry.length<2)continue;
+            const coords=el.geometry,tags=el.tags||{},entry={coordinates:coords,tags,subtype:''};
+            if(tags.highway){entry.subtype=tags.highway;result.highways.push(entry);}
+            else if(tags.landuse){entry.subtype=tags.landuse;result.landuse.push(entry);}
+            else if(tags.natural){entry.subtype=tags.natural;result.natural.push(entry);}
+            else if(tags.building){entry.subtype=tags.building==='yes'?'yes':tags.building;result.buildings.push(entry);}
+            else if(tags.railway){entry.subtype=tags.railway;result.railways.push(entry);}
+        }
+        return result;
+    }
+
+    function renderToCanvas(osmData,lat,lon,paletteName,options,width,height){
+        const canvas=document.createElement('canvas');
+        canvas.width=width;canvas.height=height;
+        const ctx=canvas.getContext('2d'),project=createProjection(lat,lon,options.radius,width,height);
+        const seed=options.seed?parseInt(options.seed):Math.floor(Math.random()*999999);
+        const rng=createRng(seed),colorVariationIntensity=options.colorVariation||0.3;
+        ctx.fillStyle=BACKGROUNDS[paletteName]||'#f8f8f8';
+        ctx.fillRect(0,0,width,height);
+        const drawElements=(elements,elementType)=>{
+            for(const el of elements){
+                if(el.coordinates.length<3)continue;
+                const color=getColorForElement(paletteName,elementType,el.subtype);
+                const coordStr=`${el.coordinates[0].lat.toFixed(4)}${el.coordinates[0].lon.toFixed(4)}`;
+                const spatialHash=hashString(coordStr)%1000/1000.0;
+                const variationFactor=1.0+(spatialHash-0.5)*colorVariationIntensity*2.0;
+                const finalColor=varyColor(color,variationFactor);
+                ctx.beginPath();
+                const[x0,y0]=project(el.coordinates[0].lat,el.coordinates[0].lon);
+                ctx.moveTo(x0,y0);
+                for(let i=1;i<el.coordinates.length;i++){const[x,y]=project(el.coordinates[i].lat,el.coordinates[i].lon);ctx.lineTo(x,y);}
+                ctx.closePath();ctx.fillStyle=finalColor;ctx.fill();
+            }
+        };
+        drawElements(osmData.landuse,'landuse');
+        drawElements(osmData.natural,'natural');
+        drawElements(osmData.buildings,'building');
+        if(options.frameWidth>0){
+            const cx=width/2,cy=height/2,r=Math.min(width,height)/2-options.frameWidth/2;
+            ctx.save();ctx.globalCompositeOperation='destination-in';
+            ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();ctx.restore();
+            ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);
+            ctx.strokeStyle=options.frameColor||'#333';ctx.lineWidth=options.frameWidth;ctx.stroke();
+        }
+        return canvas;
+    }
+
+    function downloadCanvas(canvas,format,filename){
+        const mimeTypes={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp'};
+        const mime=mimeTypes[format]||'image/png',quality=format==='png'?undefined:0.92;
+        canvas.toBlob(blob=>{const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);},mime,quality);
+    }
+
+    let map;
+    function initMap(){
+        map=L.map('map',{zoomControl:false,attributionControl:false}).setView([40.4168,-3.7038],13);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(map);
+        document.getElementById('zoomInBtn').addEventListener('click',()=>map.zoomIn());
+        document.getElementById('zoomOutBtn').addEventListener('click',()=>map.zoomOut());
+    }
+
+    async function searchPlaces(query){
+        try{
+            const url=`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&limit=5&accept-language=en`;
+            const res=await fetch(url,{headers:{'User-Agent':'GenerativeMapArt/2.0'}});
+            return await res.json();
+        }catch{return[];}
+    }
+
+    function displaySearchResults(results){
+        const container=document.getElementById('searchResults');
+        container.innerHTML='';
+        if(!results.length){container.innerHTML='<div class="search-result-item"><div class="search-result-name">No results found</div></div>';}
+        else{results.forEach(r=>{const item=document.createElement('div');item.className='search-result-item';item.innerHTML=`<div class="search-result-name">${r.display_name.split(',')[0]}</div><div class="search-result-address">${r.display_name}</div>`;item.addEventListener('click',()=>{map.setView([parseFloat(r.lat),parseFloat(r.lon)],15);document.getElementById('searchInput').value=r.display_name.split(',')[0];container.style.display='none';});container.appendChild(item);});}
+        container.style.display='block';
+    }
+
+    function initEventListeners(){
+        const searchInput=document.getElementById('searchInput'),searchResults=document.getElementById('searchResults');
+        let debounce;
+        searchInput.addEventListener('input',function(){clearTimeout(debounce);if(this.value.trim().length<3){searchResults.style.display='none';return;}debounce=setTimeout(()=>searchPlaces(this.value.trim()).then(displaySearchResults),300);});
+        document.addEventListener('click',e=>{if(!e.target.closest('.search-container'))searchResults.style.display='none';});
+        document.getElementById('generateArtBtn').addEventListener('click',openWizard);
+    }
+
+    let currentStep=1;
+    const TOTAL_STEPS=5;
+    let wizardData={palette:'classic',seed:'',radius:1.0,frameColor:'#333333',frameWidth:10,colorVariation:0.3,gradients:false,format:'png',width:1200,height:1200};
+    let cachedOSMData=null,previewCanvas=null;
+
+    function openWizard(){currentStep=1;cachedOSMData=null;previewCanvas=null;updateWizardStep();document.getElementById('artWizard').style.display='flex';}
+    function closeWizard(){document.getElementById('artWizard').style.display='none';currentStep=1;}
+    function nextStep(){if(!validateCurrentStep())return;if(currentStep<TOTAL_STEPS){currentStep++;updateWizardStep();}else exportFromWizard();}
+    function previousStep(){if(currentStep>1){currentStep--;updateWizardStep();}}
+
+    function updateWizardStep(){
+        document.getElementById('progressFill').style.width=`${(currentStep/TOTAL_STEPS)*100}%`;
+        document.getElementById('wizardTitle').textContent=`Generate Art — Step ${currentStep} of ${TOTAL_STEPS}`;
+        for(let i=1;i<=TOTAL_STEPS;i++){const el=document.getElementById(`step${i}`);el.classList.remove('active','completed');if(i<currentStep)el.classList.add('completed');else if(i===currentStep)el.classList.add('active');}
+        document.getElementById('wizardPrevBtn').style.display=currentStep>1?'block':'none';
+        document.getElementById('wizardNextBtn').textContent=currentStep===TOTAL_STEPS?'⬇ Export Image':'Next →';
+        loadStepContent();
+    }
+
+    function loadStepContent(){const content=document.getElementById('wizardContent');const steps=[null,step1Content,step2Content,step3Content,step4Content,step5Content];content.innerHTML=steps[currentStep]();initStepFunctionality();}
+
+    function validateCurrentStep(){
+        if(currentStep===1){const sel=document.querySelector('.palette-option.selected');if(sel)wizardData.palette=sel.dataset.palette;}
+        else if(currentStep===2){wizardData.seed=document.getElementById('wizardSeed').value;wizardData.radius=parseFloat(document.getElementById('wizardRadius').value)||1.0;wizardData.colorVariation=parseFloat(document.getElementById('wizardColorVariation').value)||0.3;wizardData.gradients=document.getElementById('wizardGradients').checked;if(wizardData.radius<0.1||wizardData.radius>10){showNotification('Radius must be between 0.1 and 10 km','error');return false;}}
+        else if(currentStep===3){wizardData.frameColor=document.getElementById('wizardFrameColor').value;wizardData.frameWidth=parseInt(document.getElementById('wizardFrameWidth').value)||0;}
+        else if(currentStep===4){wizardData.format=document.getElementById('wizardFormat').value;const res=document.getElementById('wizardResolution').value;wizardData.width=wizardData.height=parseInt(res);}
+        return true;
+    }
+
+    function step1Content(){const previewColors=(COLOR_PALETTES[wizardData.palette]||COLOR_PALETTES.classic);const sampleColors=Object.values(previewColors.landuse||{}).slice(0,5);return`<div class="step-container active"><h3 class="step-title">Choose Color Palette</h3><p class="step-description">Select the artistic style for your generative map</p><div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin-bottom:16px;text-align:center;"><div id="palettePreviewColors" style="display:flex;gap:8px;justify-content:center;margin-bottom:8px;">${sampleColors.map(c=>`<div style="width:32px;height:32px;background:${c};border-radius:4px;border:1px solid rgba(0,0,0,0.1);"></div>`).join('')}</div><div id="palettePreviewName" style="font-size:14px;font-weight:500;color:#374151;">${wizardData.palette.replace(/_/g,' ').replace(/\b\w/g,l=>l.toUpperCase())}</div></div><div class="palette-grid" id="wizardPaletteGrid"></div><div class="import-section"><h4>Import / Export Palettes</h4><div style="display:flex;gap:12px;flex-wrap:wrap;"><label class="btn btn-secondary" style="cursor:pointer;margin:0;">📁 Import JSON<input type="file" id="importPaletteInput" accept=".json" style="display:none;"></label><button class="btn btn-secondary" id="exportPaletteBtn">💾 Export Current</button></div></div></div>`;}
+    function step2Content(){return`<div class="step-container active"><h3 class="step-title">Generation Parameters</h3><p class="step-description">Configure how your art will be generated</p><div class="form-row"><div class="form-group"><label class="form-label">Seed (optional — for reproducibility)</label><input type="number" id="wizardSeed" class="form-input" placeholder="Random if empty" value="${wizardData.seed||''}"></div><div class="form-group"><label class="form-label">Radius (km) — 0.1 to 10</label><input type="number" id="wizardRadius" class="form-input" value="${wizardData.radius}" step="0.1" min="0.1" max="10"></div></div><div class="form-group"><label class="form-label">Color Variation: <span id="colorVariationDisplay">${wizardData.colorVariation}</span></label><input type="range" id="wizardColorVariation" class="form-input" min="0" max="1" step="0.05" value="${wizardData.colorVariation}"><small style="color:#6b7280;">Higher values create more color diversity between adjacent elements</small></div><div class="form-group"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="wizardGradients" ${wizardData.gradients?'checked':''}> Enable gradient effects</label></div></div>`;}
+    function step3Content(){return`<div class="step-container active"><h3 class="step-title">Circular Frame (Optional)</h3><p class="step-description">Add a decorative circular frame around your art. Set width to 0 to disable.</p><div style="text-align:center;margin-bottom:20px;"><div style="width:100px;height:100px;margin:0 auto;border:${wizardData.frameWidth}px solid ${wizardData.frameColor};border-radius:50%;background:linear-gradient(45deg,#f0f0f0,#e0e0e0);"></div><p style="font-size:12px;color:#f59e0b;margin-top:8px;font-weight:500;">⚠ Set width to 0 to disable the frame</p></div><div class="form-row"><div class="form-group"><label class="form-label">Frame Color</label><input type="color" id="wizardFrameColor" class="form-input" value="${wizardData.frameColor}"></div><div class="form-group"><label class="form-label">Frame Width (0 = disabled)</label><input type="number" id="wizardFrameWidth" class="form-input" value="${wizardData.frameWidth}" min="0" max="60"></div></div></div>`;}
+    function step4Content(){return`<div class="step-container active"><h3 class="step-title">Export Settings</h3><p class="step-description">Choose format and resolution for your final image</p><div class="form-row"><div class="form-group"><label class="form-label">Format</label><select id="wizardFormat" class="form-select"><option value="png" ${wizardData.format==='png'?'selected':''}>PNG (Best quality)</option><option value="jpg" ${wizardData.format==='jpg'?'selected':''}>JPEG (Smaller file)</option><option value="webp" ${wizardData.format==='webp'?'selected':''}>WebP (Modern)</option></select></div><div class="form-group"><label class="form-label">Resolution</label><select id="wizardResolution" class="form-select"><option value="800" ${wizardData.width===800?'selected':''}>800×800 px (Web)</option><option value="1200" ${wizardData.width===1200?'selected':''}>1200×1200 px (Recommended)</option><option value="1920" ${wizardData.width===1920?'selected':''}>1920×1920 px (HD)</option><option value="2400" ${wizardData.width===2400?'selected':''}>2400×2400 px (Print)</option><option value="4000" ${wizardData.width===4000?'selected':''}>4000×4000 px (High-End)</option></select></div></div><div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:12px;font-size:13px;color:#1d4ed8;">💡 The image is generated entirely in your browser — no server needed. Larger resolutions may take a few seconds.</div></div>`;}
+    function step5Content(){const paletteName=wizardData.palette.replace(/_/g,' ').replace(/\b\w/g,l=>l.toUpperCase());return`<div class="step-container active"><h3 class="step-title">Preview &amp; Export</h3><p class="step-description">Fetching map data and generating your artistic preview…</p><div style="display:grid;grid-template-columns:1fr 280px;gap:24px;"><div><h4 style="margin-bottom:12px;font-size:14px;font-weight:600;">Settings Summary</h4><div style="background:#f9fafb;padding:16px;border-radius:8px;font-size:14px;line-height:1.8;"><b>Palette:</b> ${paletteName}<br><b>Seed:</b> ${wizardData.seed||'Random'}<br><b>Radius:</b> ${wizardData.radius} km<br><b>Color Variation:</b> ${wizardData.colorVariation}<br><b>Frame:</b> ${wizardData.frameWidth>0?`${wizardData.frameWidth}px ${wizardData.frameColor}`:'None'}<br><b>Export:</b> ${wizardData.format.toUpperCase()}, ${wizardData.width}×${wizardData.height}px</div><div id="statusMsg" style="margin-top:12px;font-size:13px;color:#6b7280;"></div></div><div><h4 style="margin-bottom:8px;font-size:14px;font-weight:600;">Preview</h4><div class="preview-box" id="wizardPreviewBox"><div class="preview-placeholder" id="wizardPreviewPlaceholder"><div style="font-size:32px;margin-bottom:8px;">⏳</div><div>Generating…</div></div></div></div></div></div>`;}
+
+    function initStepFunctionality(){
+        if(currentStep===1){buildPaletteGrid();document.getElementById('importPaletteInput').addEventListener('change',handlePaletteImport);document.getElementById('exportPaletteBtn').addEventListener('click',handlePaletteExport);}
+        else if(currentStep===2){document.getElementById('wizardColorVariation').addEventListener('input',e=>{document.getElementById('colorVariationDisplay').textContent=e.target.value;});}
+        else if(currentStep===5){document.getElementById('wizardNextBtn').disabled=true;document.getElementById('wizardNextBtn').innerHTML='<span class="spinner"></span>Fetching data…';generatePreview();}
+    }
+
+    function buildPaletteGrid(){
+        const grid=document.getElementById('wizardPaletteGrid');if(!grid)return;grid.innerHTML='';
+        for(const[name,palette]of Object.entries(COLOR_PALETTES)){
+            const colors=[...Object.values(palette.landuse||{}).slice(0,2),...Object.values(palette.natural||{}).slice(0,1),...Object.values(palette.building||{}).slice(0,1),...Object.values(palette.highway||{}).slice(0,1)].slice(0,5);
+            const displayName=name.replace(/_/g,' ').replace(/\b\w/g,l=>l.toUpperCase());
+            const div=document.createElement('div');div.className=`palette-option${name===wizardData.palette?' selected':''}`;div.dataset.palette=name;
+            div.innerHTML=`<div class="palette-colors">${colors.map(c=>`<div class="color-swatch" style="background:${c}"></div>`).join('')}</div><div class="palette-name">${displayName}</div>`;
+            div.addEventListener('click',()=>{document.querySelectorAll('.palette-option').forEach(p=>p.classList.remove('selected'));div.classList.add('selected');updatePalettePreview(name,palette);});
+            grid.appendChild(div);
+        }
+    }
+
+    function updatePalettePreview(name,palette){
+        const colors=[...Object.values(palette.landuse||{}).slice(0,3),...Object.values(palette.natural||{}).slice(0,1),...Object.values(palette.building||{}).slice(0,1)].slice(0,5);
+        const el=document.getElementById('palettePreviewColors'),nameEl=document.getElementById('palettePreviewName');
+        if(el)el.innerHTML=colors.map(c=>`<div style="width:32px;height:32px;background:${c};border-radius:4px;border:1px solid rgba(0,0,0,0.1);"></div>`).join('');
+        if(nameEl)nameEl.textContent=name.replace(/_/g,' ').replace(/\b\w/g,l=>l.toUpperCase());
+    }
+
+    async function generatePreview(){
+        const statusMsg=document.getElementById('statusMsg'),placeholder=document.getElementById('wizardPreviewPlaceholder'),previewBox=document.getElementById('wizardPreviewBox'),center=map.getCenter();
+        try{
+            if(statusMsg)statusMsg.textContent='Fetching OpenStreetMap data…';
+            cachedOSMData=await fetchOSMData(center.lat,center.lng,wizardData.radius);
+            if(statusMsg)statusMsg.textContent='Rendering map…';
+            previewCanvas=renderToCanvas(cachedOSMData,center.lat,center.lng,wizardData.palette,wizardData,600,600);
+            if(placeholder)placeholder.remove();
+            previewBox.appendChild(previewCanvas);
+            if(statusMsg)statusMsg.textContent=`✅ Preview ready! (${cachedOSMData.buildings.length} buildings, ${cachedOSMData.landuse.length} landuse, ${cachedOSMData.natural.length} natural elements)`;
+            const nextBtn=document.getElementById('wizardNextBtn');nextBtn.disabled=false;nextBtn.innerHTML='⬇ Export Image';
+        }catch(err){
+            if(statusMsg)statusMsg.innerHTML=`<span style="color:#ef4444;">❌ ${err.message}</span>`;
+            if(placeholder)placeholder.innerHTML=`<div style="text-align:center;color:#ef4444;"><div style="font-size:32px;margin-bottom:8px;">❌</div><div>${err.message}</div></div>`;
+            const nextBtn=document.getElementById('wizardNextBtn');nextBtn.disabled=false;nextBtn.textContent='Retry →';
+        }
+    }
+
+    async function exportFromWizard(){
+        if(!cachedOSMData){showNotification('Please generate a preview first','error');return;}
+        const nextBtn=document.getElementById('wizardNextBtn');nextBtn.disabled=true;nextBtn.innerHTML='<span class="spinner"></span>Exporting…';
+        try{
+            const center=map.getCenter();
+            const exportCanvas=renderToCanvas(cachedOSMData,center.lat,center.lng,wizardData.palette,wizardData,wizardData.width,wizardData.height);
+            downloadCanvas(exportCanvas,wizardData.format,`generative-map-${Date.now()}.${wizardData.format}`);
+            showNotification(`Image exported as ${wizardData.format.toUpperCase()} (${wizardData.width}×${wizardData.height}px)`,'success');
+            setTimeout(closeWizard,1500);
+        }catch(err){showNotification(`Export failed: ${err.message}`,'error');}
+        finally{nextBtn.disabled=false;nextBtn.innerHTML='⬇ Export Image';}
+    }
+
+    function handlePaletteExport(){
+        const name=wizardData.palette,data={name,palette:COLOR_PALETTES[name],exported_at:new Date().toISOString(),version:'2.0'};
+        const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`palette_${name}.json`;a.click();URL.revokeObjectURL(url);
+        showNotification('Palette exported','success');
+    }
+
+    function handlePaletteImport(event){
+        const file=event.target.files[0];if(!file)return;
+        const reader=new FileReader();
+        reader.onload=e=>{
+            try{
+                const data=JSON.parse(e.target.result);let paletteName,paletteData;
+                if(data.palette&&typeof data.palette==='object'){paletteName=(data.name||'imported').toLowerCase().replace(/\s+/g,'_');paletteData=data.palette;}
+                else if(data.landuse||data.building||data.highway){paletteName='imported';paletteData=data;}
+                else{throw new Error('Unrecognized palette format');}
+                let finalName=paletteName,counter=1;
+                while(COLOR_PALETTES[finalName]){finalName=`${paletteName}_${counter++}`;}
+                COLOR_PALETTES[finalName]=paletteData;wizardData.palette=finalName;buildPaletteGrid();
+                setTimeout(()=>{const opt=document.querySelector(`[data-palette="${finalName}"]`);if(opt){document.querySelectorAll('.palette-option').forEach(p=>p.classList.remove('selected'));opt.classList.add('selected');}},50);
+                showNotification(`Palette "${finalName}" imported`,'success');
+            }catch(err){showNotification(`Import failed: ${err.message}`,'error');}
+        };
+        reader.readAsText(file);
+    }
+
+    function showNotification(message,type='info'){
+        const colors={success:'linear-gradient(135deg,#10b981,#065f46)',error:'linear-gradient(135deg,#ef4444,#dc2626)',info:'linear-gradient(135deg,#3b82f6,#1d4ed8)'};
+        const n=document.createElement('div');
+        n.style.cssText=`position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:3000;padding:12px 20px;border-radius:8px;font-size:14px;font-weight:500;color:white;max-width:420px;animation:slideInUp 0.3s ease;background:${colors[type]||colors.info};box-shadow:0 4px 16px rgba(0,0,0,0.2);`;
+        n.textContent=message;document.body.appendChild(n);
+        setTimeout(()=>{n.style.animation='slideOutDown 0.3s ease forwards';setTimeout(()=>n.remove(),300);},4000);
+    }
+
+    document.addEventListener('DOMContentLoaded',()=>{initMap();initEventListeners();});
+    </script>
+</body>
 </html>
